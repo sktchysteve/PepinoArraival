@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Countdown to March 26, 2016</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+    body { display: grid; place-items: center; min-height: 100vh; margin: 0; background: #f7f7f7; color: #222; }
+    .card { background: #fff; padding: 2.5rem 2rem; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.08); text-align: center; }
+    h1 { margin: 0 0 1rem; font-size: 1.4rem; font-weight: 700; letter-spacing: .3px; }
+    .time { display: flex; gap: .75rem; justify-content: center; margin-top: .5rem; }
+    .box { min-width: 4.5rem; padding: .75rem .5rem; border-radius: 10px; background: #f0f2f5; }
+    .val { font-size: 1.8rem; font-variant-numeric: tabular-nums; line-height: 1; }
+    .lbl { font-size: .75rem; opacity: .7; margin-top: .25rem; text-transform: uppercase; letter-spacing: .8px; }
+    .done { font-size: 1.05rem; margin-top: .75rem; opacity: .85; }
+  </style>
+</head>
+<body>
+  <div class="card" role="timer" aria-live="polite">
+    <h1>Countdown to March 26, 2016</h1>
+
+    <div id="countdown" class="time" hidden>
+      <div class="box"><div class="val" id="days">00</div><div class="lbl">Days</div></div>
+      <div class="box"><div class="val" id="hours">00</div><div class="lbl">Hours</div></div>
+      <div class="box"><div class="val" id="minutes">00</div><div class="lbl">Minutes</div></div>
+      <div class="box"><div class="val" id="seconds">00</div><div class="lbl">Seconds</div></div>
+    </div>
+
+    <div id="finished" class="done" hidden>🎉 Countdown finished: March 26, 2016</div>
+  </div>
+
+  <script>
+    // Target: March 26, 2016 at 00:00:00 local time.
+    const target = new Date(2016, 2, 26, 0, 0, 0); // months are 0-based: 2 = March
+
+    const el = {
+      wrap: document.getElementById('countdown'),
+      done: document.getElementById('finished'),
+      d: document.getElementById('days'),
+      h: document.getElementById('hours'),
+      m: document.getElementById('minutes'),
+      s: document.getElementById('seconds'),
+    };
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function tick() {
+      const now = new Date();
+      const ms = target.getTime() - now.getTime();
+
+      if (ms <= 0) {
+        // Countdown reached/passed
+        el.wrap.hidden = true;
+        el.done.hidden = false;
+        return; // stop updating
+      }
+
+      const totalSeconds = Math.floor(ms / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      el.d.textContent = days;
+      el.h.textContent = pad(hours);
+      el.m.textContent = pad(minutes);
+      el.s.textContent = pad(seconds);
+
+      el.wrap.hidden = false;
+      el.done.hidden = true;
+    }
+
+    // Initial draw
+    tick();
+    // Update every second
+    const intervalId = setInterval(() => {
+      tick();
+      // Optional: if finished, stop the interval
+      if (!el.done.hidden) clearInterval(intervalId);
+    }, 1000);
+  </script>
+</body>
+</html>
