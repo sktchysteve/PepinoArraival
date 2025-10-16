@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Countdown to March 26, 2016</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 2em; background: #f5f5f5; }
+    h1 { color: #333; }
+    #countdown { font-size: 2em; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Countdown to March 26, 2016</h1>
+  <div id="countdown"></div>
+
+  <script>
+    const target = new Date("March 26, 2016 00:00:00").getTime();
+    const countdown = document.getElementById("countdown");
+    const timer = setInterval(function() {
+      const now = new Date().getTime();
+      const diff = target - now;
+      if (diff <= 0) {
+        clearInterval(timer);
+        countdown.textContent = "🎉 The countdown is over!";
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+      countdown.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }, 1000);
+  </script>
+</body>
+</html>
